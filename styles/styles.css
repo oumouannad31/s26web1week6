@@ -1,0 +1,140 @@
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+/************************************************
+        MAIN STYLE
+*************************************************/
+
+html{
+    /*this sets a default font size for everything on the site
+    which makes styling relative to font size easy */
+    font-size: 10px;
+    /* use a sans-serif font as a default for easier reading*/
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* target the element with class "container"*/
+.container{
+    /*you can style things relative to the browser window, using % */
+    width: 80%;
+    /* if you style things relative to the browser window, add a maximum, so things won't stretch forever */ 
+    max-width: 1200px;
+    background-color: grey;
+    margin: 0 auto;
+
+    /*styling something as a percentage of height doesn't work
+    height: 800px;*/
+
+    /*If you want to style something relative to the heIght of the browser, you can use vh, or viewport height*/
+    height: 100vh;
+
+    /* if you can also vw, or viewport width - but this doden't see the scroll bar*/
+}
+
+/* The CSS reset makes everything have no style, so we have to put some back*/
+h1{
+    font-size: 36px;
+    /* an em unit is relative to the size of the font - 
+    since our baseline is 10px, 3.6em = 3.6*10 =36px 
+    (if the baseline font size was 16px, then 3.6em = 3.6*16 = 57.6px)*/
+    /* we can then set the space - relative to the font size of this element...
+    0.5em = 36px*0,5 = 36px/2= 18px */
+    margin-bottom: 15px;
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+h3{
+    /* if you want to make sure an em is pointing to your baseline font-size, you can use rem, which stands for "root em" - and will always be relative to the font size set in your html tag*/
+    font-size: 2.6rem;
+    font-weight: bold;
+}
+
+/* set a default font size for all our paragraphs, relative to the 10px baseline set in our HTML*/
+p{
+    font-size: 1.8rem;
+    /* use a line-height to control how much space each line of text uses*/
+    line-height: 1.7; /* this is 1.7 times the size of the font*/
+    /* it also helps to add additional space between each paragraph tag*/
+    margin-bottom: 0.7em;
+}
+
+em{
+    /* font style is used to make something italic*/
+    font-style: italic;
+}
+
+/************************************************
+        HEADER STYLE
+*************************************************/
+header{
+    height: 300px;
+    background-color: brown;
+
+    /* for decorative images, like a hero banner, you can add 
+    the image with CSS*/
+    background-image: url(../images/white_brick_wall.png);
+    /* the../ tells the browser to go out of the style folder, 
+    then into the images folder, to find the image*/
+
+    /* you can control how the image is repeated*/
+    background-repeat: no-repeat;
+
+    /*you can control how the image is scaled inside the element...
+    background-size: contain; will scale the image until 
+    the whole thing is is visible inside the element*/
+    background-size: cover; /*cover will scale the image so the 
+    whole element is covered by the image*/
+
+    /*you can control how an image is positioned in the element...*/
+    background-position:65% center; 
+    /* this takes two values; horizontal position & vertical position*/
+
+    /*with the shorthand background: property, you can enter color image 
+    repeat size position all in the same property, like:
+    background: url(../images/white_brick_wall.png) no repeat cover 65% center;*/
+}
